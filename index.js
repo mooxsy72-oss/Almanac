@@ -460,6 +460,23 @@ function watchChat() {
         if (missing) renderAll();
     }, 200); });
     mo.observe(chatEl, { childList: true, subtree: true });
+
+    let selectedBlock = null;
+    function selectBlock(box) {
+        selectedBlock?.removeAttribute('data-al-show-pen');
+        selectedBlock = box;
+        selectedBlock?.setAttribute('data-al-show-pen', '');
+    }
+    function openBlockMenu(box) {
+        selectBlock(box);
+        openMenu(menuApi);
+    }
+    document.addEventListener('click', (e) => {
+        if (!selectedBlock || selectedBlock.contains(e.target)) return;
+        if (e.target.closest?.('dialog')?.querySelector('.al-menu')) return;
+        selectBlock(null);
+    }, true);
+
     chatEl.addEventListener('click', (e) => {
         const b = e.target.closest('.al-ib [data-al-act]');
         if (!b) return;
@@ -468,7 +485,7 @@ function watchChat() {
         if (act === 'edit') startEdit(box);
         else if (act === 'edit-ok') finishEdit(box, true);
         else if (act === 'edit-cancel') finishEdit(box, false);
-        else openMenu(menuApi);
+        else openBlockMenu(box);
     }, true);
     // в полях правки клавиши не уходят таверне (стрелки = свайпы и т.п.); Enter — сохранить, Esc — отмена
     chatEl.addEventListener('keydown', (e) => {
@@ -481,7 +498,7 @@ function watchChat() {
             else if (e.key === 'Escape') { e.preventDefault(); finishEdit(box, false); }
         } else if (act && (e.key === 'Enter' || e.key === ' ')) {
             e.preventDefault(); e.stopPropagation();
-            if (act === 'edit') startEdit(box); else openMenu(menuApi);
+            if (act === 'edit') startEdit(box); else openBlockMenu(box);
         }
     }, true);
 }

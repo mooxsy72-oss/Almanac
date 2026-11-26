@@ -86,6 +86,7 @@
 
 /* карандаш в инфоблоке и правка времени */
 .al-ib .al-pen { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 2em; height: 2em; border-radius: 999px; cursor: pointer; color: var(--al-mute); font-size: .9em; opacity: .45; transition: opacity .15s, background-color .15s; }
+#chat .al-ib:not([data-al-show-pen]) .al-pen[data-al-act="edit"] { visibility: hidden; }
 .al-ib:hover .al-pen, .al-ib .al-pen:focus-visible, .al-ib.al-editing .al-pen { opacity: 1; }
 .al-ib .al-pen:hover { background: var(--al-soft2); color: var(--al-fg); }
 .al-ib .al-editbox { display: inline-flex; align-items: center; gap: .5em; }
